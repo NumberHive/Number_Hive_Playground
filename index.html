@@ -101,28 +101,32 @@
     <div style="font-family:'Fredoka';font-weight:600;font-size:18px;margin-bottom:4px">🐝 Stay in the loop</div>
     <div style="font-size:12.5px;color:#8a7a63;margin-bottom:12px">News, new games &amp; updates from Number Hive — straight to your inbox.</div>
 
-    <form action="https://news.numberhive.info/subscribe" method="post" accept-charset="utf-8"
+    <form action="https://numberhive.us11.list-manage.com/subscribe/post?u=5403833c3baf589c369ba574b&id=55c18046d6&f_id=00b1dae3f0"
+          method="post" target="_blank" novalidate
           onsubmit="window.nhTrack&&nhTrack('newsletter_signup')">
 
-      <input type="email" name="email" aria-label="Email" autocomplete="email" placeholder="you@email.com" required
+      <input type="email" name="EMAIL" placeholder="you@email.com" required
              style="padding:10px 14px;border-radius:999px;border:1px solid var(--line);font-family:'Baloo 2';width:70%;max-width:280px;margin-bottom:10px">
 
       <div style="font-size:11.5px;color:#8a7a63;margin-bottom:10px">
         <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
-          <input type="checkbox" required>
+          <input type="checkbox" name="gdpr[46768]" value="Y" required>
           I'd love to hear from Number Hive
         </label>
       </div>
 
-      <input type="hidden" name="name" value="">
-      <div hidden>
-        <input type="text" name="hp" autocomplete="off">
+      <!-- tags source Mailchimp field: auto-applies the "Playground" tag -->
+      <input type="hidden" name="tags" value="10288435">
+      <!-- also stamps the Source merge field for a visible column -->
+      <input type="hidden" name="SOURCE" value="Playground">
+
+      <!-- honeypot - must stay empty, hidden from real users -->
+      <div style="position:absolute;left:-5000px" aria-hidden="true">
+        <input type="text" name="b_5403833c3baf589c369ba574b_55c18046d6" tabindex="-1" value="">
       </div>
-      <input type="hidden" name="list" value="xxppBEIfEFJ03EJR8j3KFA">
-      <input type="hidden" name="subform" value="yes">
 
       <div>
-        <button type="submit" name="submit" value="Subscribe" style="font-family:'Fredoka';font-weight:600;font-size:15px;text-decoration:none;color:#fff;background:var(--honey-dark);padding:10px 22px;border:none;border-radius:999px;box-shadow:0 4px 0 #9c5f0e;cursor:pointer">
+        <button type="submit" style="font-family:'Fredoka';font-weight:600;font-size:15px;text-decoration:none;color:#fff;background:var(--honey-dark);padding:10px 22px;border:none;border-radius:999px;box-shadow:0 4px 0 #9c5f0e;cursor:pointer">
           Subscribe →
         </button>
       </div>
