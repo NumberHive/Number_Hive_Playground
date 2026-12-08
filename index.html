@@ -32,6 +32,7 @@
   /* ---- game grid ---- */
   .panel{background:rgba(255,253,247,.86);border:1px solid var(--line);border-radius:22px;
     padding:16px;margin:20px 0 16px;backdrop-filter:blur(3px);box-shadow:0 10px 30px rgba(120,90,30,.15)}
+  .signup-field{display:block;margin:0 auto 10px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);font-family:'Baloo 2';width:70%;max-width:280px}
   .panel.tiles{background:rgba(255,253,247,.76)}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   @media(max-width:640px){ .grid{grid-template-columns:repeat(2,1fr)} }
@@ -101,11 +102,12 @@
     <div style="font-family:'Fredoka';font-weight:600;font-size:18px;margin-bottom:4px">🐝 Stay in the loop</div>
     <div style="font-size:12.5px;color:#8a7a63;margin-bottom:12px">News, new games &amp; updates from Number Hive — straight to your inbox.</div>
 
-    <form action="https://news.numberhive.info/subscribe" method="post" accept-charset="utf-8"
+    <form id="newsletter-signup" action="https://news.numberhive.info/subscribe" method="post" accept-charset="utf-8"
           onsubmit="window.nhTrack&&nhTrack('newsletter_signup')">
 
-      <input type="email" name="email" aria-label="Email" autocomplete="email" placeholder="you@email.com" required
-             style="padding:10px 14px;border-radius:999px;border:1px solid var(--line);font-family:'Baloo 2';width:70%;max-width:280px;margin-bottom:10px">
+      <input class="signup-field" type="text" name="name" aria-label="First name" autocomplete="given-name" placeholder="First name" required pattern=".*\S.*">
+      <input class="signup-field" type="text" id="signup-last-name" aria-label="Last name" autocomplete="family-name" placeholder="Last name" required pattern=".*\S.*">
+      <input class="signup-field" type="email" name="email" aria-label="Email" autocomplete="email" placeholder="you@email.com" required>
 
       <div style="font-size:11.5px;color:#8a7a63;margin-bottom:10px">
         <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
@@ -114,7 +116,6 @@
         </label>
       </div>
 
-      <input type="hidden" name="name" value="">
       <div hidden>
         <input type="text" name="hp" autocomplete="off">
       </div>
@@ -127,6 +128,13 @@
         </button>
       </div>
     </form>
+    <script>
+      document.getElementById('newsletter-signup').addEventListener('formdata', ({formData}) => {
+        const firstName = formData.get('name').trim();
+        const lastName = document.getElementById('signup-last-name').value.trim();
+        formData.set('name', `${firstName} ${lastName}`);
+      });
+    </script>
   </div>
 
   <div class="cta">
